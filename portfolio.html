@@ -45,29 +45,6 @@
         .card.hidden{display:none}
         footer{background:var(--bg-card);padding:3rem 0;text-align:center;margin-top:4rem;border-top:1px solid var(--border)}
         footer a{color:var(--accent)}
-        /* ===== UNBINDING ENTRY (Solo) ===== */
-        .card.unbinding{grid-column:1/-1;background:#000;border:1px solid #3a3a3a;border-radius:0;color:#fff}
-        .card.unbinding:hover{transform:none;box-shadow:none;border-color:#8a8a8a}
-        .unb-inner{padding:3rem}
-        .unb-head{border-bottom:1px solid #3a3a3a;padding-bottom:1.8rem;margin-bottom:2.5rem}
-        .unb-title{font-family:var(--font-heading);font-size:2.8rem;font-weight:500;letter-spacing:4px;text-transform:uppercase;color:#fff;line-height:1.1;margin-bottom:0.8rem}
-        .unb-premiere{font-size:0.85rem;letter-spacing:2px;text-transform:uppercase;color:#bdbdbd}
-        .unb-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:2.5rem}
-        .unb-col{display:flex;flex-direction:column;gap:2.5rem;min-width:0}
-        .unb-slides{grid-column:1/-1}
-        .unb-label{font-size:0.72rem;letter-spacing:3px;text-transform:uppercase;color:#bdbdbd;margin-bottom:0.9rem;display:flex;justify-content:space-between;align-items:center}
-        .unb-poster img{width:100%;border:1px solid #3a3a3a}
-        .unb-trailer-frame{position:relative;width:100%;aspect-ratio:16/9;background:#000;border:1px solid #3a3a3a}
-        .unb-trailer-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-        .unb-slider{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:0.8rem;scrollbar-width:thin;scrollbar-color:#555 #000}
-        .unb-slider img{flex:0 0 auto;width:min(300px,78%);aspect-ratio:4/5;object-fit:cover;border:1px solid #3a3a3a;scroll-snap-align:start}
-        .unb-nav{display:flex;gap:0.5rem}
-        .unb-nav button{background:#000;color:#fff;border:1px solid #3a3a3a;padding:0.3rem 0.9rem;cursor:pointer;font-family:var(--font-body);font-size:0.9rem;transition:border-color var(--transition),background var(--transition)}
-        .unb-nav button:hover{border-color:#fff;background:#111}
-        .unb-press{display:flex;gap:1rem;flex-wrap:wrap}
-        .unb-press a{display:inline-block;padding:0.8rem 1.6rem;border:1px solid #3a3a3a;color:#fff;font-size:0.8rem;letter-spacing:2px;text-transform:uppercase;transition:border-color var(--transition),background var(--transition)}
-        .unb-press a:hover{border-color:#fff;background:#111;opacity:1}
-        @media(max-width:768px){.unb-inner{padding:1.5rem}.unb-title{font-size:2rem}.unb-grid{grid-template-columns:1fr}}
         @media(max-width:768px){h1{font-size:1.8rem}.nav-links{display:none}.nav-links.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;width:100%;background:var(--bg);padding:1.5rem;border-bottom:1px solid var(--border)}.mobile-menu{display:block}.grid{grid-template-columns:1fr}}
     </style>
 </head>
@@ -96,79 +73,23 @@
         </div>
         <div class="grid">
 
-            <!-- ===== UNBINDING (Solo) ===== -->
-            <!-- FILE LOCATIONS: put these files in the ROOT of the repo, next to portfolio.html:
-                 unbinding-poster.jpeg
-                 unbinding-slide-1.jpeg ... unbinding-slide-9.jpeg
-                 unbinding-press-fr.pdf
-                 unbinding-press-ar.pdf -->
-            <article class="card unbinding" data-category="solo">
-                <div class="unb-inner">
-
-                    <div class="unb-head">
-                        <h3 class="unb-title">Unbinding</h3>
-                        <p class="unb-premiere">Premiere: December 11, 2026, Théâtre Le Rio, Tunis</p>
-                    </div>
-
-                    <div class="unb-grid">
-
-                        <!-- 1. POSTER -->
-                        <div class="unb-poster">
-                            <p class="unb-label">Poster</p>
-                            <a href="unbinding-poster.jpeg" target="_blank" rel="noopener">
-                                <img src="unbinding-poster.jpeg" alt="Unbinding, A Ritual for the Silenced, official poster" loading="lazy">
-                            </a>
-                        </div>
-
-                        <div class="unb-col">
-
-                            <!-- 2. TRAILER (empty for now) -->
-                            <div>
-                                <p class="unb-label">Trailer</p>
-                                <div class="unb-trailer-frame">
-                                    <!-- WHEN THE TRAILER IS READY, paste this inside the frame and replace VIDEO_ID:
-                                    <iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Unbinding trailer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                                    -->
-                                </div>
-                            </div>
-
-                            <!-- 4. PRESS COMMUNICATION -->
-                            <div>
-                                <p class="unb-label">Press Communication</p>
-                                <div class="unb-press">
-                                    <a href="unbinding-press-fr.pdf" target="_blank" rel="noopener">Français (PDF)</a>
-                                    <a href="unbinding-press-ar.pdf" target="_blank" rel="noopener">العربية (PDF)</a>
-                                </div>
-                            </div>
-
-                        </div>
-
-                        <!-- 3. SLIDES -->
-                        <div class="unb-slides">
-                            <p class="unb-label">
-                                <span>Slides</span>
-                                <span class="unb-nav">
-                                    <button type="button" data-dir="-1" aria-label="Previous slides">&larr;</button>
-                                    <button type="button" data-dir="1" aria-label="Next slides">&rarr;</button>
-                                </span>
-                            </p>
-                            <div class="unb-slider">
-                                <img src="unbinding-slide-1.jpeg" alt="Unbinding slide 1 of 9" loading="lazy">
-                                <img src="unbinding-slide-2.jpeg" alt="Unbinding slide 2 of 9" loading="lazy">
-                                <img src="unbinding-slide-3.jpeg" alt="Unbinding slide 3 of 9" loading="lazy">
-                                <img src="unbinding-slide-4.jpeg" alt="Unbinding slide 4 of 9" loading="lazy">
-                                <img src="unbinding-slide-5.jpeg" alt="Unbinding slide 5 of 9" loading="lazy">
-                                <img src="unbinding-slide-6.jpeg" alt="Unbinding slide 6 of 9" loading="lazy">
-                                <img src="unbinding-slide-7.jpeg" alt="Unbinding slide 7 of 9" loading="lazy">
-                                <img src="unbinding-slide-8.jpeg" alt="Unbinding slide 8 of 9" loading="lazy">
-                                <img src="unbinding-slide-9.jpeg" alt="Unbinding slide 9 of 9" loading="lazy">
-                            </div>
-                        </div>
-
+            <!-- UNBINDING (Solo): small card, opens work-unbinding.html -->
+            <!-- Needs in the repo root: unbinding-poster.jpeg and work-unbinding.html -->
+            <article class="card" data-category="solo">
+                <div class="card-cover">
+                    <img src="unbinding-poster.jpeg" alt="Unbinding poster" loading="lazy" style="object-position:center 12%">
+                    <div class="card-cover-overlay"></div>
+                    <span class="card-cover-year">2026</span>
+                    <span class="card-cover-type">Contemporary Solo</span>
+                </div>
+                <div class="card-body">
+                    <h3>Unbinding</h3>
+                    <p>Premiere: December 11, 2026, Théâtre Le Rio, Tunis.</p>
+                    <div class="card-links">
+                        <a href="work-unbinding.html">Details →</a>
                     </div>
                 </div>
             </article>
-            <!-- ===== END UNBINDING ===== -->
 
 
             <article class="card" data-category="group">
@@ -332,13 +253,6 @@
                 document.querySelectorAll('.card').forEach(card => {
                     card.classList.toggle('hidden', filter !== 'all' && card.dataset.category !== filter);
                 });
-            });
-        });
-        /* Unbinding slides: previous / next buttons */
-        document.querySelectorAll('.unb-nav button').forEach(b => {
-            b.addEventListener('click', () => {
-                const slider = b.closest('.unb-slides').querySelector('.unb-slider');
-                slider.scrollBy({left: slider.clientWidth * 0.8 * Number(b.dataset.dir), behavior: 'smooth'});
             });
         });
     </script>

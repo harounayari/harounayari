@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unbinding - Haroun Ayari</title>
+    <meta name="description" content="Unbinding, a contemporary solo by Haroun Ayari. Premiere: December 11, 2026, Théâtre Le Rio, Tunis.">
+    <link rel="canonical" href="https://www.harounayari.com/work-unbinding.html">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root{--bg:#000;--text:#fff;--text-light:#bdbdbd;--line:#3a3a3a;--accent:#52B788;--border:#2A2A28;--font-heading:'Playfair Display',Georgia,serif;--font-body:'Outfit',Helvetica,Arial,sans-serif;--transition:0.3s ease}
+        *{box-sizing:border-box;margin:0;padding:0}
+        body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.7}
+        a{color:var(--text);text-decoration:none}
+        img{max-width:100%;height:auto;display:block}
+
+        /* NAV (same as portfolio.html) */
+        nav{position:fixed;top:0;width:100%;z-index:1000;background:rgba(14,14,12,0.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+        .nav-inner{display:flex;justify-content:space-between;align-items:center;padding:1rem 0}
+        .logo{font-family:var(--font-heading);font-size:1.5rem;font-weight:600;color:var(--text);letter-spacing:1px}
+        .nav-links{display:flex;gap:2rem;list-style:none;align-items:center}
+        .nav-links a{font-size:0.9rem;color:var(--text-light);text-transform:uppercase;letter-spacing:1.5px;transition:color var(--transition)}
+        .nav-links a:hover,.nav-links a.active{color:var(--accent)}
+        .mobile-menu{display:none;background:none;border:none;font-size:1.5rem;color:var(--text);cursor:pointer}
+        .nav-container{max-width:1200px;margin:0 auto;padding:0 5%}
+
+        /* PAGE */
+        .container{max-width:1200px;margin:0 auto;padding:7rem 5% 4rem}
+        .back{display:inline-block;font-size:0.8rem;letter-spacing:2px;text-transform:uppercase;color:var(--text-light);margin-bottom:2rem;transition:color var(--transition)}
+        .back:hover{color:#fff}
+        .unb-head{border-bottom:1px solid var(--line);padding-bottom:1.8rem;margin-bottom:2.5rem}
+        .unb-title{font-family:var(--font-heading);font-size:3rem;font-weight:500;letter-spacing:4px;text-transform:uppercase;line-height:1.1;margin-bottom:0.8rem}
+        .unb-premiere{font-size:0.85rem;letter-spacing:2px;text-transform:uppercase;color:var(--text-light)}
+        .unb-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:2.5rem}
+        .unb-col{display:flex;flex-direction:column;gap:2.5rem;min-width:0}
+        .unb-slides{grid-column:1/-1}
+        .unb-label{font-size:0.72rem;letter-spacing:3px;text-transform:uppercase;color:var(--text-light);margin-bottom:0.9rem;display:flex;justify-content:space-between;align-items:center}
+        .unb-poster img{width:100%;border:1px solid var(--line)}
+        .unb-trailer-frame{position:relative;width:100%;aspect-ratio:16/9;background:#000;border:1px solid var(--line)}
+        .unb-trailer-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+        .unb-slider{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:0.8rem;scrollbar-width:thin;scrollbar-color:#555 #000}
+        .unb-slider img{flex:0 0 auto;width:min(300px,78%);aspect-ratio:4/5;object-fit:cover;border:1px solid var(--line);scroll-snap-align:start}
+        .unb-nav{display:flex;gap:0.5rem}
+        .unb-nav button{background:#000;color:#fff;border:1px solid var(--line);padding:0.3rem 0.9rem;cursor:pointer;font-family:var(--font-body);font-size:0.9rem;transition:border-color var(--transition),background var(--transition)}
+        .unb-nav button:hover{border-color:#fff;background:#111}
+        .unb-press{display:flex;gap:1rem;flex-wrap:wrap}
+        .unb-press a{display:inline-block;padding:0.8rem 1.6rem;border:1px solid var(--line);font-size:0.8rem;letter-spacing:2px;text-transform:uppercase;transition:border-color var(--transition),background var(--transition)}
+        .unb-press a:hover{border-color:#fff;background:#111}
+
+        /* FOOTER (same as portfolio.html) */
+        footer{background:#1A1A18;padding:3rem 0;text-align:center;margin-top:2rem;border-top:1px solid var(--border)}
+        footer a{color:var(--accent)}
+
+        @media(max-width:768px){
+            .unb-title{font-size:2.1rem}
+            .unb-grid{grid-template-columns:1fr}
+            .nav-links{display:none}
+            .nav-links.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;width:100%;background:#0E0E0C;padding:1.5rem;border-bottom:1px solid var(--border)}
+            .mobile-menu{display:block}
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container nav-inner">
+            <a href="index.html" class="logo">Haroun Ayari</a>
+            <button class="mobile-menu" aria-label="Toggle menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+            <ul class="nav-links">
+                <li><a href="index.html">About Me</a></li>
+                <li><a href="portfolio.html" class="active">Portfolio</a></li>
+                <li><a href="publications.html">Publications</a></li>
+                <li><a href="methodology.html">Methodology</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <a href="portfolio.html" class="back">← Portfolio</a>
+
+        <div class="unb-head">
+            <h1 class="unb-title">Unbinding</h1>
+            <p class="unb-premiere">Premiere: December 11, 2026, Théâtre Le Rio, Tunis</p>
+        </div>
+
+        <div class="unb-grid">
+
+            <!-- 1. POSTER (file: unbinding-poster.jpeg, repo root) -->
+            <div class="unb-poster">
+                <p class="unb-label">Poster</p>
+                <a href="unbinding-poster.jpeg" target="_blank" rel="noopener">
+                    <img src="unbinding-poster.jpeg" alt="Unbinding, A Ritual for the Silenced, official poster">
+                </a>
+            </div>
+
+            <div class="unb-col">
+
+                <!-- 2. TRAILER (empty for now) -->
+                <div>
+                    <p class="unb-label">Trailer</p>
+                    <div class="unb-trailer-frame">
+                        <!-- WHEN THE TRAILER IS READY, paste this inside the frame and replace VIDEO_ID:
+                        <iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Unbinding trailer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        -->
+                    </div>
+                </div>
+
+                <!-- 4. PRESS COMMUNICATION (files: unbinding-press-fr.pdf, unbinding-press-ar.pdf, repo root) -->
+                <div>
+                    <p class="unb-label">Press Communication</p>
+                    <div class="unb-press">
+                        <a href="unbinding-press-fr.pdf" target="_blank" rel="noopener">Français (PDF)</a>
+                        <a href="unbinding-press-ar.pdf" target="_blank" rel="noopener">العربية (PDF)</a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 3. SLIDES (files: unbinding-slide-1.jpeg ... unbinding-slide-9.jpeg, repo root) -->
+            <div class="unb-slides">
+                <p class="unb-label">
+                    <span>Slides</span>
+                    <span class="unb-nav">
+                        <button type="button" data-dir="-1" aria-label="Previous slides">&larr;</button>
+                        <button type="button" data-dir="1" aria-label="Next slides">&rarr;</button>
+                    </span>
+                </p>
+                <div class="unb-slider">
+                    <img src="unbinding-slide-1.jpeg" alt="Unbinding slide 1 of 9" loading="lazy">
+                    <img src="unbinding-slide-2.jpeg" alt="Unbinding slide 2 of 9" loading="lazy">
+                    <img src="unbinding-slide-3.jpeg" alt="Unbinding slide 3 of 9" loading="lazy">
+                    <img src="unbinding-slide-4.jpeg" alt="Unbinding slide 4 of 9" loading="lazy">
+                    <img src="unbinding-slide-5.jpeg" alt="Unbinding slide 5 of 9" loading="lazy">
+                    <img src="unbinding-slide-6.jpeg" alt="Unbinding slide 6 of 9" loading="lazy">
+                    <img src="unbinding-slide-7.jpeg" alt="Unbinding slide 7 of 9" loading="lazy">
+                    <img src="unbinding-slide-8.jpeg" alt="Unbinding slide 8 of 9" loading="lazy">
+                    <img src="unbinding-slide-9.jpeg" alt="Unbinding slide 9 of 9" loading="lazy">
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <div class="nav-container">
+            <div style="display:flex;gap:2rem;justify-content:center;margin-bottom:1.5rem;flex-wrap:wrap">
+                <a href="portfolio.html">Portfolio</a>
+                <a href="publications.html">Publications</a>
+                <a href="methodology.html">Methodology</a>
+                <a href="contact.html">Contact</a>
+                <a href="https://www.instagram.com/harounayari/" target="_blank">Instagram</a>
+            </div>
+            <p style="color:var(--text-light);font-size:0.9rem">Haroun Ayari © <span id="year"></span> All rights reserved</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+        document.querySelectorAll('.unb-nav button').forEach(b => {
+            b.addEventListener('click', () => {
+                const slider = document.querySelector('.unb-slider');
+                slider.scrollBy({left: slider.clientWidth * 0.8 * Number(b.dataset.dir), behavior: 'smooth'});
+            });
+        });
+    </script>
+</body>
+</html>
