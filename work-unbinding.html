@@ -46,6 +46,7 @@
         .unb-trailer-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
         .unb-slider{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:0.8rem;scrollbar-width:thin;scrollbar-color:#555 #000}
         .unb-slider img{flex:0 0 auto;width:min(300px,78%);aspect-ratio:4/5;object-fit:cover;border:1px solid var(--line);scroll-snap-align:start}
+        .unb-slider[hidden]{display:none}
         .unb-nav{display:flex;gap:0.5rem}
         .unb-nav button{background:#000;border:1px solid var(--line);padding:0.3rem 0.9rem;cursor:pointer;font-size:0.9rem;transition:border-color var(--transition),background var(--transition)}
         .unb-nav button:hover{border-color:#fff;background:#111}
@@ -219,16 +220,43 @@
                         <button type="button" data-dir="1" aria-label="Next slides">&rarr;</button>
                     </span>
                 </p>
-                <div class="unb-slider">
-                    <img src="unbinding-slide-1.jpeg" alt="Unbinding slide 1 of 9" loading="lazy">
-                    <img src="unbinding-slide-2.jpeg" alt="Unbinding slide 2 of 9" loading="lazy">
-                    <img src="unbinding-slide-3.jpeg" alt="Unbinding slide 3 of 9" loading="lazy">
-                    <img src="unbinding-slide-4.jpeg" alt="Unbinding slide 4 of 9" loading="lazy">
-                    <img src="unbinding-slide-5.jpeg" alt="Unbinding slide 5 of 9" loading="lazy">
-                    <img src="unbinding-slide-6.jpeg" alt="Unbinding slide 6 of 9" loading="lazy">
-                    <img src="unbinding-slide-7.jpeg" alt="Unbinding slide 7 of 9" loading="lazy">
-                    <img src="unbinding-slide-8.jpeg" alt="Unbinding slide 8 of 9" loading="lazy">
-                    <img src="unbinding-slide-9.jpeg" alt="Unbinding slide 9 of 9" loading="lazy">
+                <div class="chips langs" role="group" aria-label="Slides language">
+                    <button type="button" class="chip" data-show="slides-en" aria-pressed="true">English</button>
+                    <button type="button" class="chip" data-show="slides-fr" aria-pressed="false">Français</button>
+                    <button type="button" class="chip" data-show="slides-ar" aria-pressed="false">العربية</button>
+                </div>
+                <div class="unb-slider" id="slides-en" lang="en">
+                    <img src="unbinding-slide-en-1.jpeg" alt="Unbinding slide 1 of 9" loading="lazy">
+                    <img src="unbinding-slide-en-2.jpeg" alt="Unbinding slide 2 of 9" loading="lazy">
+                    <img src="unbinding-slide-en-3.jpeg" alt="Unbinding slide 3 of 9" loading="lazy">
+                    <img src="unbinding-slide-en-4.jpeg" alt="Unbinding slide 4 of 9" loading="lazy">
+                    <img src="unbinding-slide-en-5.jpeg" alt="Unbinding slide 5 of 9" loading="lazy">
+                    <img src="unbinding-slide-en-6.jpeg" alt="Unbinding slide 6 of 9" loading="lazy">
+                    <img src="unbinding-slide-en-7.jpeg" alt="Unbinding slide 7 of 9" loading="lazy">
+                    <img src="unbinding-slide-en-8.jpeg" alt="Unbinding slide 8 of 9" loading="lazy">
+                    <img src="unbinding-slide-en-9.jpeg" alt="Unbinding slide 9 of 9" loading="lazy">
+                </div>
+                <div class="unb-slider" id="slides-fr" lang="fr" hidden>
+                    <img src="unbinding-slide-fr-1.jpeg" alt="Unbinding, diapositive 1 sur 9" loading="lazy">
+                    <img src="unbinding-slide-fr-2.jpeg" alt="Unbinding, diapositive 2 sur 9" loading="lazy">
+                    <img src="unbinding-slide-fr-3.jpeg" alt="Unbinding, diapositive 3 sur 9" loading="lazy">
+                    <img src="unbinding-slide-fr-4.jpeg" alt="Unbinding, diapositive 4 sur 9" loading="lazy">
+                    <img src="unbinding-slide-fr-5.jpeg" alt="Unbinding, diapositive 5 sur 9" loading="lazy">
+                    <img src="unbinding-slide-fr-6.jpeg" alt="Unbinding, diapositive 6 sur 9" loading="lazy">
+                    <img src="unbinding-slide-fr-7.jpeg" alt="Unbinding, diapositive 7 sur 9" loading="lazy">
+                    <img src="unbinding-slide-fr-8.jpeg" alt="Unbinding, diapositive 8 sur 9" loading="lazy">
+                    <img src="unbinding-slide-fr-9.jpeg" alt="Unbinding, diapositive 9 sur 9" loading="lazy">
+                </div>
+                <div class="unb-slider" id="slides-ar" lang="ar" hidden>
+                    <img src="unbinding-slide-5.jpeg" alt="انفلات، الشريحة 1 من 9" loading="lazy">
+                    <img src="unbinding-slide-8.jpeg" alt="انفلات، الشريحة 2 من 9" loading="lazy">
+                    <img src="unbinding-slide-7.jpeg" alt="انفلات، الشريحة 3 من 9" loading="lazy">
+                    <img src="unbinding-slide-9.jpeg" alt="انفلات، الشريحة 4 من 9" loading="lazy">
+                    <img src="unbinding-slide-6.jpeg" alt="انفلات، الشريحة 5 من 9" loading="lazy">
+                    <img src="unbinding-slide-2.jpeg" alt="انفلات، الشريحة 6 من 9" loading="lazy">
+                    <img src="unbinding-slide-3.jpeg" alt="انفلات، الشريحة 7 من 9" loading="lazy">
+                    <img src="unbinding-slide-4.jpeg" alt="انفلات، الشريحة 8 من 9" loading="lazy">
+                    <img src="unbinding-slide-1.jpeg" alt="انفلات، الشريحة 9 من 9" loading="lazy">
                 </div>
             </div>
 
@@ -561,7 +589,7 @@
         /* Slides: previous / next */
         document.querySelectorAll('.unb-nav button').forEach(function (b) {
             b.addEventListener('click', function () {
-                var slider = document.querySelector('.unb-slider');
+                var slider = document.querySelector('.unb-slider:not([hidden])');
                 slider.scrollBy({left: slider.clientWidth * 0.8 * Number(b.dataset.dir), behavior: 'smooth'});
             });
         });
