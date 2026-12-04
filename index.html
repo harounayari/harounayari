@@ -41,24 +41,14 @@
         .nav-links a:hover,.nav-links a.active{color:var(--accent);opacity:1}
         .mobile-menu{display:none;background:none;border:none;font-size:1.5rem;color:var(--text);cursor:pointer}
 
-        /* HERO */
-        .hero{min-height:100vh;display:grid;grid-template-columns:1.05fr 1fr;padding-top:64px}
-        .hero-photo-side{position:relative;overflow:hidden;min-height:calc(100vh - 64px)}
-        .hero-photo{width:100%;height:100%;object-fit:cover;object-position:center top}
-        .hero-photo-overlay{position:absolute;inset:0;background:linear-gradient(to left, rgba(14,14,12,0) 50%, rgba(14,14,12,1) 100%)}
-        .hero-photo-overlay-bottom{position:absolute;inset:0;background:linear-gradient(to top, rgba(14,14,12,0.5) 0%, transparent 40%)}
-        .hero-text-side{display:flex;flex-direction:column;justify-content:center;padding:5rem 2.5rem 5rem 7vw}
-        .hero-eyebrow{font-size:0.75rem;text-transform:uppercase;letter-spacing:3px;color:var(--accent);margin-bottom:1.8rem}
-        .hero-name{font-family:var(--font-heading);font-size:3.2rem;font-weight:500;line-height:1.05;margin-bottom:1.8rem;color:var(--text);white-space:nowrap}
-        .hero-tagline{font-family:var(--font-heading);font-style:italic;font-size:1.1rem;color:var(--text-light);margin-bottom:2.5rem;line-height:1.8;max-width:460px}
-        .hero-tags{display:flex;gap:0.6rem;flex-wrap:wrap;margin-bottom:3rem}
-        .tag{padding:0.3rem 1.1rem;border:1px solid var(--border);border-radius:30px;font-size:0.78rem;color:var(--text-light);letter-spacing:0.5px}
+        /* HERO (wide black-and-white portrait, no overlay) */
+        .hero{--hero-img:url('hero-haroun.jpg');min-height:100vh;display:flex;align-items:center;padding-top:64px;background:#d2d2d2 var(--hero-img) no-repeat right center/cover}
+        .hero-content{width:100%;max-width:40vw;padding:5rem 2rem 5rem 6vw}
+        .hero-name{font-family:var(--font-heading);font-size:3.2rem;font-weight:500;line-height:1.05;margin-bottom:1.4rem;color:#111111;white-space:nowrap}
+        .hero-bio{font-family:var(--font-heading);font-style:italic;font-size:1.2rem;color:#1a1a1a;margin-bottom:2.4rem;line-height:1.8;max-width:440px}
         .hero-cta{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
         .btn-primary{display:inline-block;padding:0.85rem 2.2rem;background:var(--accent);color:#0E0E0C;border-radius:var(--radius);font-size:0.9rem;font-weight:600;letter-spacing:0.3px;transition:background var(--transition)}
         .btn-primary:hover{background:var(--accent-hover);opacity:1}
-        .btn-ghost{display:inline-block;padding:0.85rem 2.2rem;border:1px solid var(--border);color:var(--text-light);border-radius:var(--radius);font-size:0.9rem;letter-spacing:0.3px;transition:border-color var(--transition),color var(--transition)}
-        .btn-ghost:hover{border-color:var(--accent);color:var(--accent);opacity:1}
-        .hero-location{margin-top:3rem;font-size:0.75rem;color:var(--text-muted);letter-spacing:2.5px;text-transform:uppercase}
 
         /* BIO */
         .bio-section{width:90%;max-width:1300px;margin:0 auto;padding:8rem 0}
@@ -85,13 +75,21 @@
         .footer-links a:hover{color:var(--accent)}
         .footer-copy{font-size:0.8rem;color:var(--text-muted)}
 
+        /* HERO responsive: below 1100px the photo sits on top and the text goes below it, so nothing overlaps the subject */
+        @media(max-width:1100px){
+            .hero{display:block;min-height:auto;background:none}
+            .hero::before{content:"";display:block;width:100%;aspect-ratio:16/10;background:#d2d2d2 var(--hero-img) no-repeat right center/cover}
+            .hero-content{max-width:none;padding:2.5rem 5% 3.5rem}
+            .hero-name{color:var(--text);font-size:3rem}
+            .hero-bio{color:var(--text-light)}
+        }
+        @media(max-width:500px){
+            .hero::before{aspect-ratio:4/3}
+            .hero-name{font-size:2.4rem}
+        }
+
         /* MOBILE */
         @media(max-width:900px){
-            .hero{grid-template-columns:1fr;min-height:auto}
-            .hero-photo-side{height:70vw;min-height:300px}
-            .hero-photo-overlay{background:linear-gradient(to bottom, transparent 50%, rgba(14,14,12,1) 100%)}
-            .hero-text-side{padding:3rem 5%}
-            .hero-name{font-size:3rem}
             .bio-grid{grid-template-columns:1fr;gap:3rem}
             .stats-section{grid-template-columns:repeat(2,1fr)}
             .nav-links{display:none}
@@ -100,7 +98,6 @@
             footer{flex-direction:column;text-align:center}
         }
         @media(max-width:500px){
-            .hero-name{font-size:2.4rem}
             .stats-section{grid-template-columns:1fr 1fr}
         }
     </style>
@@ -123,27 +120,14 @@
 
     <main>
 
-        <section class="hero" aria-label="Introduction">
-            <div class="hero-text-side">
-                <p class="hero-eyebrow">Tunis &nbsp;·&nbsp; Lille &nbsp;·&nbsp; New York</p>
+        <!-- HERO: background image file in the repo root: hero-haroun.jpg -->
+        <section class="hero" aria-label="Haroun Ayari, introduction">
+            <div class="hero-content">
                 <h1 class="hero-name">Haroun Ayari</h1>
-                <p class="hero-tagline">The body is not an instrument. It is the intelligence itself.</p>
-                <div class="hero-tags">
-                    <span class="tag">Dancer</span>
-                    <span class="tag">Choreographer</span>
-                    <span class="tag">Pedagogue</span>
-                    <span class="tag">Author</span>
-                </div>
+                <p class="hero-bio">A dancer and choreographer bridging memory, architecture, and the body.</p>
                 <div class="hero-cta">
                     <a href="portfolio.html" class="btn-primary">Explore the Work</a>
-                    <a href="methodology.html" class="btn-ghost">The Method</a>
                 </div>
-                <p class="hero-location">Tunisia &nbsp;·&nbsp; France &nbsp;·&nbsp; International</p>
-            </div>
-            <div class="hero-photo-side">
-                <img src="Haroun_Ayari.jpg" alt="Haroun Ayari" class="hero-photo">
-                <div class="hero-photo-overlay"></div>
-                <div class="hero-photo-overlay-bottom"></div>
             </div>
         </section>
 
