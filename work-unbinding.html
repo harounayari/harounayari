@@ -4,17 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Unbinding - Haroun Ayari</title>
-    <meta name="description" content="Unbinding, a contemporary solo by Haroun Ayari. Premiere: December 11, 2026, Théâtre Le Rio, Tunis.">
+    <meta name="description" content="Unbinding, A Ritual for the Silenced, a contemporary solo by Haroun Ayari. Premiere: December 11, 2026, Théâtre Le Rio, Tunis.">
     <link rel="canonical" href="https://www.harounayari.com/work-unbinding.html">
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Outfit:wght@300;400;500;600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
-        :root{--bg:#000;--text:#fff;--text-light:#bdbdbd;--line:#3a3a3a;--accent:#52B788;--border:#2A2A28;--font-heading:'Playfair Display',Georgia,serif;--font-body:'Outfit',Helvetica,Arial,sans-serif;--transition:0.3s ease}
+        :root{--bg:#000;--text:#fff;--text-light:#bdbdbd;--line:#3a3a3a;--line-strong:#8a8a8a;--accent:#52B788;--border:#2A2A28;--font-heading:'Playfair Display',Georgia,serif;--font-body:'Outfit',Helvetica,Arial,sans-serif;--font-ar:'Noto Sans Arabic','Outfit',Arial,sans-serif;--transition:0.3s ease}
         *{box-sizing:border-box;margin:0;padding:0}
+        html{scroll-behavior:smooth;scroll-padding-top:5.5rem}
         body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.7}
         a{color:var(--text);text-decoration:none}
         img{max-width:100%;height:auto;display:block}
+        button{font-family:inherit;color:inherit}
+        :focus-visible{outline:2px solid #fff;outline-offset:3px}
 
         /* NAV (same as portfolio.html) */
         nav{position:fixed;top:0;width:100%;z-index:1000;background:rgba(14,14,12,0.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
@@ -43,11 +47,71 @@
         .unb-slider{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:0.8rem;scrollbar-width:thin;scrollbar-color:#555 #000}
         .unb-slider img{flex:0 0 auto;width:min(300px,78%);aspect-ratio:4/5;object-fit:cover;border:1px solid var(--line);scroll-snap-align:start}
         .unb-nav{display:flex;gap:0.5rem}
-        .unb-nav button{background:#000;color:#fff;border:1px solid var(--line);padding:0.3rem 0.9rem;cursor:pointer;font-family:var(--font-body);font-size:0.9rem;transition:border-color var(--transition),background var(--transition)}
+        .unb-nav button{background:#000;border:1px solid var(--line);padding:0.3rem 0.9rem;cursor:pointer;font-size:0.9rem;transition:border-color var(--transition),background var(--transition)}
         .unb-nav button:hover{border-color:#fff;background:#111}
-        .unb-press{display:flex;gap:1rem;flex-wrap:wrap}
-        .unb-press a{display:inline-block;padding:0.8rem 1.6rem;border:1px solid var(--line);font-size:0.8rem;letter-spacing:2px;text-transform:uppercase;transition:border-color var(--transition),background var(--transition)}
-        .unb-press a:hover{border-color:#fff;background:#111}
+
+        /* CHIPS (language switch and filters) */
+        .chips{display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1.4rem}
+        .chip{flex:0 0 auto;background:#000;border:1px solid var(--line);color:var(--text-light);padding:0.4rem 1rem;font-size:0.72rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:border-color var(--transition),color var(--transition),background var(--transition)}
+        .chip:hover{border-color:var(--line-strong);color:#fff}
+        .chip[aria-pressed="true"]{border-color:#fff;color:#000;background:#fff}
+
+        /* SYNOPSIS */
+        .syn p{font-size:1rem;line-height:1.9;margin-bottom:1.1rem;color:#f2f2f2}
+        .syn p:last-child{margin-bottom:0}
+        .syn-ar{font-family:var(--font-ar);line-height:2.1}
+        .syn-close{font-family:var(--font-heading);font-style:italic;font-size:1.2rem;color:#fff!important}
+        .syn[hidden],.press-doc[hidden],.axis[hidden]{display:none}
+
+        /* BUTTON to press section */
+        .btn-press{display:inline-block;align-self:flex-start;padding:0.85rem 1.8rem;border:1px solid var(--line-strong);font-size:0.8rem;letter-spacing:2px;text-transform:uppercase;transition:border-color var(--transition),background var(--transition),color var(--transition)}
+        .btn-press:hover{border-color:#fff;background:#fff;color:#000}
+
+        /* BLOCKS under the grid */
+        .block{margin-top:4.5rem;padding-top:3rem;border-top:1px solid var(--line)}
+
+        /* PRESS COMMUNICATION (shown in the page) */
+        .press-doc{max-width:800px;border:1px solid var(--line);padding:2.6rem}
+        .press-doc p{margin-bottom:1.1rem;color:#e6e6e6;line-height:1.9}
+        .press-kicker{font-size:0.72rem;letter-spacing:3px;text-transform:uppercase;color:var(--text-light)!important;margin-bottom:1.2rem!important}
+        .press-title{font-family:var(--font-heading);font-size:1.9rem;font-weight:500;line-height:1.3;margin-bottom:0.6rem}
+        .press-sub{font-size:0.85rem;letter-spacing:2px;text-transform:uppercase;color:var(--text-light)!important;margin-bottom:0.4rem!important}
+        .press-date{font-size:0.9rem;color:#fff!important;padding-bottom:1.6rem;margin-bottom:1.6rem!important;border-bottom:1px solid var(--line)}
+        .press-h{font-size:0.72rem;letter-spacing:3px;text-transform:uppercase;color:var(--text-light);margin:2.2rem 0 1rem;padding-top:1.6rem;border-top:1px solid var(--line)}
+        .press-quote{border-inline-start:1px solid var(--line-strong);padding-inline-start:1.2rem;margin:1.4rem 0}
+        .press-quote p{font-family:var(--font-heading);font-style:italic;font-size:1.1rem}
+        .press-quote cite{display:block;font-style:normal;font-size:0.75rem;letter-spacing:2px;text-transform:uppercase;color:var(--text-light)}
+        .press-big{font-family:var(--font-heading);font-style:italic;font-size:1.2rem;color:#fff!important}
+        dl.kv{display:grid;grid-template-columns:minmax(140px,max-content) 1fr;gap:0.5rem 1.6rem;margin-bottom:1rem}
+        dl.kv dt{color:var(--text-light);font-size:0.85rem}
+        dl.kv dd{color:#f2f2f2;font-size:0.95rem}
+        .press-doc a{border-bottom:1px solid var(--line-strong)}
+        .press-ar{font-family:var(--font-ar)}
+        .press-ar p{line-height:2.1}
+        .press-ar .press-kicker,.press-ar .press-sub,.press-ar .press-h,.press-ar .press-quote cite{letter-spacing:0}
+
+        /* Q&A */
+        .qa-intro{font-family:var(--font-ar);color:var(--text-light);font-size:0.95rem;margin-bottom:1.6rem}
+        .filters{overflow-x:auto;flex-wrap:nowrap;padding-bottom:0.6rem;margin-bottom:1.8rem;scrollbar-width:none}
+        .filters::-webkit-scrollbar{display:none}
+        .qa-wrap{max-width:800px}
+        .axis{margin-bottom:2.4rem}
+        .axis-head{text-align:right;margin-bottom:0.8rem}
+        .axis-en{display:block;direction:ltr;text-align:left;font-size:0.68rem;letter-spacing:2px;text-transform:uppercase;color:var(--text-light);margin-bottom:0.3rem}
+        .axis-head h3{font-family:var(--font-ar);font-size:1.15rem;font-weight:600;line-height:1.6}
+        details.qa{border-top:1px solid var(--line);font-family:var(--font-ar)}
+        details.qa:last-child{border-bottom:1px solid var(--line)}
+        details.qa summary{list-style:none;cursor:pointer;display:flex;align-items:flex-start;gap:0.9rem;padding:1.05rem 0;font-size:1rem;font-weight:500;line-height:1.8}
+        details.qa summary::-webkit-details-marker{display:none}
+        .num{flex:0 0 auto;min-width:1.6rem;font-family:var(--font-body);font-size:0.8rem;color:var(--text-light);padding-top:0.15rem;letter-spacing:1px}
+        .q{flex:1;color:#f2f2f2}
+        .ind{flex:0 0 auto;position:relative;width:1rem;height:1rem;margin-top:0.55rem}
+        .ind::before,.ind::after{content:"";position:absolute;top:50%;left:0;width:100%;height:1px;background:#fff;transition:transform var(--transition)}
+        .ind::after{transform:rotate(90deg)}
+        details[open] .ind::after{transform:rotate(0deg)}
+        .ans{padding:0 0 1.4rem 0;padding-inline-start:2.5rem;color:#e6e6e6}
+        .ans p{font-size:1rem;line-height:2;margin-bottom:1rem}
+        .ans p:last-child{margin-bottom:0}
 
         /* FOOTER (same as portfolio.html) */
         footer{background:#1A1A18;padding:3rem 0;text-align:center;margin-top:2rem;border-top:1px solid var(--border)}
@@ -56,10 +120,15 @@
         @media(max-width:768px){
             .unb-title{font-size:2.1rem}
             .unb-grid{grid-template-columns:1fr}
+            .press-doc{padding:1.4rem}
+            .press-title{font-size:1.5rem}
+            dl.kv{grid-template-columns:1fr;gap:0.1rem}
+            dl.kv dd{margin-bottom:0.7rem}
             .nav-links{display:none}
             .nav-links.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;width:100%;background:#0E0E0C;padding:1.5rem;border-bottom:1px solid var(--border)}
             .mobile-menu{display:block}
         }
+        @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
     </style>
 </head>
 <body>
@@ -87,7 +156,7 @@
 
         <div class="unb-grid">
 
-            <!-- 1. POSTER (file: unbinding-poster.jpeg, repo root) -->
+            <!-- POSTER (file in repo root: unbinding-poster.jpeg) -->
             <div class="unb-poster">
                 <p class="unb-label">Poster</p>
                 <a href="unbinding-poster.jpeg" target="_blank" rel="noopener">
@@ -97,7 +166,7 @@
 
             <div class="unb-col">
 
-                <!-- 2. TRAILER (YouTube: ArOP1RmWz_U) -->
+                <!-- TRAILER -->
                 <div>
                     <p class="unb-label">Trailer</p>
                     <div class="unb-trailer-frame">
@@ -105,18 +174,43 @@
                     </div>
                 </div>
 
-                <!-- 4. PRESS COMMUNICATION (files: unbinding-press-fr.pdf, unbinding-press-ar.pdf, repo root) -->
-                <div>
-                    <p class="unb-label">Press Communication</p>
-                    <div class="unb-press">
-                        <a href="unbinding-press-fr.pdf" target="_blank" rel="noopener">Français (PDF)</a>
-                        <a href="unbinding-press-ar.pdf" target="_blank" rel="noopener">العربية (PDF)</a>
+                <!-- SYNOPSIS (under the video, 3 languages) -->
+                <div id="synopsis">
+                    <p class="unb-label">Synopsis</p>
+                    <div class="chips langs" role="group" aria-label="Synopsis language">
+                        <button type="button" class="chip" data-show="syn-en" aria-pressed="true">English</button>
+                        <button type="button" class="chip" data-show="syn-fr" aria-pressed="false">Français</button>
+                        <button type="button" class="chip" data-show="syn-ar" aria-pressed="false">العربية</button>
+                    </div>
+
+                    <div class="syn" id="syn-en" lang="en">
+                        <p>Unbinding is a 40-minute multidisciplinary contemporary dance solo, performed with three live musicians. It looks at the body and at the way society, authority, belief and judgment decide what it is allowed to express.</p>
+                        <p>Rooted in true stories from North Africa, where a young person's passion for dance was misread as possession, the piece follows a body taken to a zawiya to be freed of something it is believed to carry.</p>
+                        <p>What begins as an attempt to expel something from the body becomes the moment the body teaches a person who they are. Step by step, a body once seen with suspicion turns into a space of memory, healing and self-reclaiming.</p>
+                        <p class="syn-close">Dance is not an escape. It is a return.</p>
+                    </div>
+
+                    <div class="syn" id="syn-fr" lang="fr" hidden>
+                        <p>Unbinding est un solo de danse contemporaine multidisciplinaire de 40 minutes, accompagné en direct par trois musiciens. Il interroge le corps et la façon dont la société, l’autorité, la croyance et le jugement décident de ce qu’il a le droit d’exprimer.</p>
+                        <p>Inspiré d’histoires vraies d’Afrique du Nord, où la passion d’un jeune homme pour la danse a été prise pour de la possession, le spectacle suit un corps emmené dans une zawiya pour être délivré de ce que l’on croit qu’il abrite.</p>
+                        <p>Ce qui commence comme une tentative d’expulser quelque chose du corps devient le moment où le corps apprend à la personne qui elle est. Peu à peu, un corps autrefois regardé avec suspicion devient un espace de mémoire, de guérison et de réappropriation de soi.</p>
+                        <p class="syn-close">Danser n’est pas une fuite. C’est un retour.</p>
+                    </div>
+
+                    <div class="syn syn-ar" id="syn-ar" dir="rtl" lang="ar" hidden>
+                        <p>«انفلات» عمل كوريغرافي معاصر متعدد الاختصاصات، مدته أربعون دقيقة، يؤدّيه راقص واحد ويرافقه ثلاثة موسيقيين على الركح. يتناول العمل الجسد وعلاقته بالمجتمع والسلطة والمعتقدات والأحكام التي تحدّد ما يُسمح له بالتعبير عنه.</p>
+                        <p>ينطلق العمل من حكايات حقيقية من شمال إفريقيا، حيث أُسيء فهم شغف شبّان بالرقص واعتُبر مسّاً، ويتتبّع جسداً تأخذه عائلته إلى زاوية لتخليصه ممّا يُعتقد أنه يسكنه.</p>
+                        <p>ما يبدأ كمحاولة لطرد شيء من الجسد يصبح اللحظة التي يعلّم فيها الجسد الإنسان من يكون. وشيئاً فشيئاً، يتحوّل جسد كان يُنظر إليه بريبة إلى مساحة للذاكرة والشفاء واستعادة الذات.</p>
+                        <p class="syn-close">الرقص ليس هروباً، بل رجوع.</p>
                     </div>
                 </div>
 
+                <!-- BUTTON: jumps to the press communication below -->
+                <a href="#press" class="btn-press">Press Communication ↓</a>
+
             </div>
 
-            <!-- 3. SLIDES (files: unbinding-slide-1.jpeg ... unbinding-slide-9.jpeg, repo root) -->
+            <!-- SLIDES (files in repo root: unbinding-slide-1.jpeg ... unbinding-slide-9.jpeg) -->
             <div class="unb-slides">
                 <p class="unb-label">
                     <span>Slides</span>
@@ -139,6 +233,299 @@
             </div>
 
         </div>
+
+        <!-- PRESS COMMUNICATION (full text shown in the page, no PDF) -->
+        <section class="block" id="press" aria-label="Press Communication">
+            <p class="unb-label">Press Communication</p>
+            <div class="chips langs" role="group" aria-label="Press communication language">
+                <button type="button" class="chip" data-show="press-fr" aria-pressed="true">Français</button>
+                <button type="button" class="chip" data-show="press-ar" aria-pressed="false">العربية</button>
+            </div>
+
+            <!-- FRENCH -->
+            <article class="press-doc" id="press-fr" lang="fr">
+                <p class="press-kicker">Communiqué de presse</p>
+                <h2 class="press-title">Et si danser était un péché ?</h2>
+                <p class="press-sub">Unbinding… A Ritual for the Silenced</p>
+                <p class="press-date">Première représentation : vendredi 11 décembre 2026 à 19h00 | Théâtre Le Rio, Tunis</p>
+
+                <p>Le danseur et chorégraphe Haroun Ayari présente <em>Unbinding… A Ritual for the Silenced</em>, solo chorégraphique multidisciplinaire accompagné en direct par trois musiciens, le vendredi 11 décembre 2026 à 19h au Rio, à Tunis. Inspirée d’histoires vraies d’Afrique du Nord, et plus particulièrement de Tunisie, la création est soutenue par le Ministère des Affaires Culturelles (aide à la création chorégraphique). Accès sur invitation pour la presse et les artistes ; billetterie ouverte au public.</p>
+                <p>Et si un mouvement de danse était pris pour un signe de possession ? Et si un corps qui cherche simplement à s’exprimer devenait une source de peur, de jugement et d’exclusion ?</p>
+                <p>La pièce s’inspire de l’histoire d’un jeune homme dont la passion pour la danse est interprétée par son entourage comme l’œuvre d’un djinn. Convaincue qu’il doit être délivré, sa famille l’emmène dans une zawiya. Ce qui devait être un exorcisme devient un éveil. Mêlant danse contemporaine, esthétique spirituelle, voix off poétique et mapping interactif, Haroun Ayari transforme le plateau en espace rituel.</p>
+                <p>Au fil d’une métamorphose progressive, le corps autrefois suspect devient un espace de mémoire, de guérison et d’affirmation de soi. D’une durée de 40 minutes, la pièce est portée en arabe et en dialecte tunisien par un interprète, accompagné sur scène par trois musiciens.</p>
+                <p>Au-delà du parcours d’un seul homme, Unbinding donne corps à celles et ceux que l’on juge, que l’on marginalise ou que l’on réduit au silence pour avoir exprimé une part d’eux-mêmes qui ne correspond pas aux attentes de leur environnement. Car chacun a un jour tu une part de lui-même pour être accepté. La pièce explore le corps masculin et les corps en général dans leur rapport au regard de la société et à ses croyances, ainsi qu’aux jugements et aux contraintes que ce regard fait peser sur leur liberté d’expression.</p>
+                <p class="press-big">Et si ce que certains prennent pour une possession était simplement la danse d’un corps pleinement vivant ?</p>
+
+                <h3 class="press-h">Haroun Ayari</h3>
+                <p>Danseur, chorégraphe et pédagogue tunisien en danse contemporaine, Haroun Ayari a d’abord performé avec plusieurs compagnies tunisiennes avant de développer une carrière solo internationale. Formé à l’École Supérieure de Musique et de Danse (ESMD), il est titulaire d’une Licence en Art, parcours Enseignement de la Danse, de l’Université de Lille. Fondateur de la Méthode Ayari d’Architecture Perceptive™, enregistrée et protégée auprès de l’INPI via le dépôt e-Soleau (2026), il est l’auteur d’une trilogie d’ouvrages pédagogiques et théoriques parue de 2025 à 2026 : <em>The Living Archive</em>, <em>The Illiterate Body</em> et <em>Revealing Yourself Through Dance</em>. Sa recherche considère le corps comme une archive vivante : ce qu’il a traversé, appris ou tu s’y inscrit, et le mouvement permet de l’exprimer, de le déployer et de le transmettre.</p>
+
+                <h3 class="press-h">Informations pratiques</h3>
+                <dl class="kv">
+                    <dt>Genre</dt><dd>Solo chorégraphique multidisciplinaire</dd>
+                    <dt>Durée</dt><dd>40 minutes</dd>
+                    <dt>Langues</dt><dd>Arabe et dialecte tunisien</dd>
+                    <dt>Sur scène</dt><dd>Un interprète et trois musiciens</dd>
+                    <dt>Première</dt><dd>Vendredi 11 décembre 2026 à 19h00, Théâtre Le Rio, Tunis</dd>
+                    <dt>Accès</dt><dd>Sur invitation pour la presse et les artistes ; billetterie ouverte au public.</dd>
+                </dl>
+
+                <h3 class="press-h">Équipe</h3>
+                <dl class="kv">
+                    <dt>Conception, texte, mise en scène, chorégraphie et interprétation</dt><dd>Haroun Ayari</dd>
+                    <dt>Conception musicale et mixage</dt><dd>Ilyes Blagui</dd>
+                    <dt>Musiciens</dt><dd>Yassine Riahi, Malek Ghazali, Koussay Bichiou</dd>
+                    <dt>Réalisation et montage du film d’ouverture</dt><dd>Youssef Jrad</dd>
+                    <dt>Vidéo mapping</dt><dd>FMRXR</dd>
+                    <dt>Scénographie et réalisation</dt><dd>Hala Jrad</dd>
+                    <dt>Création lumière</dt><dd>Adel Chaabani</dd>
+                    <dt>Costumes</dt><dd>Assia El Jemai</dd>
+                    <dt>Participation spéciale</dt><dd>Dali Souiai, Amine Mejri</dd>
+                    <dt>Communication</dt><dd>Mouna Ben Hamouda et Afek Ben Chahed</dd>
+                    <dt>Régisseur général</dt><dd>Aymen Amdouni</dd>
+                </dl>
+
+                <h3 class="press-h">Services aux journalistes</h3>
+                <p>Demandes d’invitation pour la première (dans la limite des places disponibles) et demandes d’interview avec Haroun Ayari auprès d’Afek Ben Chahed, relations presse. Dossier de presse, visuels HD et extrait vidéo disponibles sur demande.</p>
+
+                <h3 class="press-h">Relations presse</h3>
+                <dl class="kv">
+                    <dt>Afek Ben Chahed</dt><dd><a href="tel:+21654876771">54876771</a></dd>
+                    <dt>Haroun Ayari</dt><dd><a href="https://wa.me/21655227809" target="_blank" rel="noopener">55227809</a> (WhatsApp)</dd>
+                    <dt>E-mail</dt><dd><a href="mailto:ayariharoun00@gmail.com">ayariharoun00@gmail.com</a></dd>
+                    <dt>Site web</dt><dd><a href="https://www.harounayari.com/">www.harounayari.com</a></dd>
+                </dl>
+            </article>
+
+            <!-- ARABIC -->
+            <article class="press-doc press-ar" id="press-ar" dir="rtl" lang="ar" hidden>
+                <p class="press-kicker">بلاغ صحفي</p>
+                <h2 class="press-title">وهل يمكن أن يكون الرقص خطيئة؟</h2>
+                <p class="press-sub">انفلات... طقسٌ لمن أُسكتت أصواتهم</p>
+                <p class="press-sub"><bdi dir="ltr">UNBINDING… A Ritual for the Silenced</bdi></p>
+                <p class="press-date">العرض الأول: الجمعة 11 ديسمبر 2026، الساعة 19:00 | مسرح الريو، تونس</p>
+
+                <p>يقدّم الراقص والكوريغراف التونسي هارون العياري عمله الكوريغرافي المعاصر «انفلات» (<bdi dir="ltr">UNBINDING… A Ritual for the Silenced</bdi>)، وهو عمل فردي متعدد الوسائط، يرافقه فيه على الركح ثلاثة موسيقيين. ويأتي هذا العمل بدعم من وزارة الشؤون الثقافية، في إطار برنامج المساعدة على الإنتاج الكوريغرافي.</p>
+                <p>يتناول العمل الجسد الذكوري والجسد عامّةً في علاقتهما بنظرة المجتمع ومعتقداته، وما تفرضه هذه النظرة من أحكام وقيود على حرية التعبير.</p>
+
+                <h3 class="press-h">حكاية العمل</h3>
+                <p>ماذا لو فُسّر الراقص على أنه علامة على المسّ؟ وماذا لو تحوّل جسد لا يسعى سوى إلى التعبير عن ذاته إلى مصدر للخوف والحكم والإقصاء؟</p>
+                <p>استلهاماً من قصص حقيقية من شمال إفريقيا، وتحديداً من تونس، ينطلق العمل من حكاية شابّ أثار شغفه بالرقص خوف محيطه وقلقه، حتى بات يُنظر إلى رقصه باعتباره دليلاً على مسّ من جنّي. وتحت وطأة هذا الاعتقاد، اصطحبته عائلته إلى زاوية، سعياً إلى تخليصه مما اعتقدت أنه مسّ.</p>
+                <p>ومن هذه الحكاية، لا يسعى العمل إلى إعادة تمثيل طقس بعينه، بل إلى استكشاف التحوّلات التي يمرّ بها الجسد في مواجهة نظرة الآخرين وأحكامهم، وفي رحلته نحو اكتشاف ذاته واستعادة حريته. فمن جسد يُنظر إليه باعتباره موضعاً للريبة والخوف، يتحوّل تدريجياً إلى مساحة للذاكرة واستعادة الذات والتعبير عنها.</p>
+                <p>من خلال لغة تجمع بين الرقص المعاصر والكتابة السينمائية والصوت الشعري باللغة العربية واللهجة التونسية، والتأليف الموسيقي والتصميم الصوتي، وإيقاعات البندير الحيّة، وتقنيات الإسقاط الضوئي التفاعلي، يحوّل هارون العياري الركح إلى فضاء متحوّل باستمرار، تتداخل فيه حركة الجسد مع الصورة والصوت والفضاء.</p>
+                <p>ولا يقف العمل عند حدود حكاية فرد واحد، بل يمتد ليلامس تجارب كل من تعرّض للحكم أو التهميش أو الإسكات بسبب تعبيره عن جانب من ذاته لا يتوافق مع انتظارات محيطه. كما يطرح تساؤلات حول الآليات الاجتماعية التي تدفع الإنسان، في لحظة ما من حياته، إلى إسكات جزء من ذاته حتى يحظى بالقبول.</p>
+                <p>ومن خلال التقاطع بين الموروث الروحي والكتابة الكوريغرافية المعاصرة، يدعو العمل المتفرّج إلى إعادة النظر في علاقته بالجسد والهوية والمقدّس والحرية.</p>
+
+                <h3 class="press-h">كلمة الكوريغراف</h3>
+                <blockquote class="press-quote">
+                    <p>«من خلال “انفلات”، أبحث في تلك المسافة بين الجسد كما يراه الآخرون، والجسد كما يشعر بذاته. بين ما يُنتظر منه أن يكونه، وما يحاول أن يكونه حقاً. أحياناً، لا يكون الصراع مع العالم وحده، بل مع ما يتركه العالم في داخلنا من خوف وصمت وإنكار. بالنسبة إليّ، لا تبدأ الحرية حين نتخلّص من أحكام الآخرين فحسب، بل حين نتوقّف عن رؤية أنفسنا بعيونهم، ونمتلك شجاعة الإصغاء إلى أجسادنا من جديد.»</p>
+                    <cite>هارون العياري</cite>
+                </blockquote>
+
+                <h3 class="press-h">السؤال الذي يطرحه العمل</h3>
+                <p class="press-big">ماذا لو كان ما اعتُبر مسّاً سوى جسدٍ يحاول أن يعبّر عن ذاته؟</p>
+
+                <h3 class="press-h">نبذة عن هارون العياري</h3>
+                <p>راقص وكوريغراف ومدرّس رقص تونسي في مجال الرقص المعاصر، خاض هارون العياري تجارب فنية ضمن عدد من الفرق التونسية، قبل أن يطوّر مساره الفني الخاص كفنان مستقل على الساحة الدولية. تلقّى تكوينه في المدرسة العليا للموسيقى والرقص (<bdi dir="ltr">ESMD</bdi>)، وهو متحصّل على الإجازة في الفنون، اختصاص تعليم الرقص، من جامعة ليل بفرنسا.</p>
+                <p>أسّس <bdi dir="ltr">Méthode Ayari d’Architecture Perceptive™</bdi>، وهي منهجية مسجّلة ومحمية لدى المعهد الوطني الفرنسي للملكية الصناعية (<bdi dir="ltr">INPI</bdi>) بموجب إيداع <bdi dir="ltr">e-Soleau</bdi> سنة 2026. كما أصدر بين سنتي 2025 و2026 ثلاثة مؤلفات نظرية وتربوية: <bdi dir="ltr">The Living Archive</bdi>، و<bdi dir="ltr">The Illiterate Body</bdi>، و<bdi dir="ltr">Revealing Yourself Through Dance</bdi>.</p>
+                <p>تنظر أبحاثه إلى الجسد بوصفه أرشيفاً حياً، يحمل في داخله آثار التجربة والذاكرة والتعلّم، وحتى ما لم يجد طريقه إلى الكلام. فالجسد لا يحتفظ بما عاشه فحسب، بل يعيد صياغته ويمنحه أشكالاً جديدة من التعبير، لتصبح الحركة وسيلة للكشف عمّا تراكم فيه ونقله إلى الآخر.</p>
+
+                <h3 class="press-h">معلومات العرض</h3>
+                <dl class="kv">
+                    <dt>العنوان</dt><dd>انفلات، <bdi dir="ltr">UNBINDING… A Ritual for the Silenced</bdi></dd>
+                    <dt>النوع</dt><dd>عمل كوريغرافي فردي متعدد الوسائط</dd>
+                    <dt>المدة</dt><dd>40 دقيقة</dd>
+                    <dt>اللغات</dt><dd>العربية واللهجة التونسية</dd>
+                    <dt>على الركح</dt><dd>مؤدٍّ واحد وثلاثة موسيقيين</dd>
+                    <dt>العرض الأول</dt><dd>الجمعة 11 ديسمبر 2026، الساعة 19:00</dd>
+                    <dt>المكان</dt><dd>مسرح الريو، تونس</dd>
+                    <dt>الدخول</dt><dd>بدعوات للإعلاميين والفنانين، والتذاكر متاحة للعموم.</dd>
+                </dl>
+
+                <h3 class="press-h">الفريق الفني</h3>
+                <dl class="kv">
+                    <dt>التصوّر، الإخراج، الكوريغرافيا والأداء</dt><dd>هارون العياري</dd>
+                    <dt>التأليف الموسيقي والمكساج</dt><dd>إلياس بالڨي</dd>
+                    <dt>الموسيقيون</dt><dd>ياسين الرياحي، مالك الغزالي، قصي بشيو</dd>
+                    <dt>تصوير ومونتاج الفيديو</dt><dd>يوسف جراد</dd>
+                    <dt>الإسقاط الضوئي التفاعلي</dt><dd><bdi dir="ltr">FMRXR</bdi></dd>
+                    <dt>السينوغرافيا والتنفيذ</dt><dd>هالة جراد</dd>
+                    <dt>الإضاءة</dt><dd>عادل شعباني</dd>
+                    <dt>الأزياء</dt><dd>آسيا الجامعي</dd>
+                    <dt>مشاركة خاصة</dt><dd>دالي السويعي، أمين المجري</dd>
+                    <dt>التواصل</dt><dd>منى بن حمودة، أفاق بن شاهد</dd>
+                    <dt>الإدارة التقنية العامة</dt><dd>أيمن العمدوني</dd>
+                </dl>
+
+                <h3 class="press-h">الاتصال الصحفي</h3>
+                <dl class="kv">
+                    <dt>أفاق بن شاهد</dt><dd><a href="tel:+21654876771" dir="ltr">54876771</a></dd>
+                    <dt>هارون العياري (<bdi dir="ltr">WhatsApp</bdi>)</dt><dd><a href="https://wa.me/21655227809" target="_blank" rel="noopener" dir="ltr">55227809</a></dd>
+                    <dt>البريد الإلكتروني</dt><dd><a href="mailto:ayariharoun00@gmail.com" dir="ltr">ayariharoun00@gmail.com</a></dd>
+                    <dt>الموقع الإلكتروني</dt><dd><a href="https://www.harounayari.com/" dir="ltr">www.harounayari.com</a></dd>
+                </dl>
+                <p>للحصول على دعوات الصحافة، أو ترتيب مقابلات مع هارون العياري، أو طلب الملف الصحفي والصور عالية الجودة ومقتطفات الفيديو، يُرجى التواصل عبر بيانات الاتصال أعلاه.</p>
+            </article>
+        </section>
+
+        <!-- Q&A (Arabic, 27 questions in 5 axes) -->
+        <section class="block" id="qa" aria-label="Questions and answers">
+            <p class="unb-label">Q&amp;A</p>
+            <p class="qa-intro" dir="rtl" lang="ar">تقديم المشروع وخلفياته</p>
+
+            <div class="chips filters" id="filters" role="group" aria-label="Filter by axis">
+                <button type="button" class="chip" data-axis="all" aria-pressed="true">All</button>
+                <button type="button" class="chip" data-axis="1" aria-pressed="false">1 Project</button>
+                <button type="button" class="chip" data-axis="2" aria-pressed="false">2 Hadhra</button>
+                <button type="button" class="chip" data-axis="3" aria-pressed="false">3 Language</button>
+                <button type="button" class="chip" data-axis="4" aria-pressed="false">4 Creation</button>
+                <button type="button" class="chip" data-axis="5" aria-pressed="false">5 Message</button>
+            </div>
+
+            <div class="qa-wrap">
+                <div class="axis" data-axis="1">
+                    <div class="axis-head">
+                        <span class="axis-en">Axis 1 · The project and its background</span>
+                        <h3 dir="rtl" lang="ar">المحور الأول: تقديم المشروع وخلفياته</h3>
+                    </div>
+                    <details class="qa" dir="rtl" lang="ar" id="q1">
+                        <summary><span class="num">1</span><span class="q">بداية، ما هي قطعة «انفلات»؟ وكيف يمكن أن تقدّمها للجمهور؟</span><span class="ind" aria-hidden="true"></span></summary>
+                        <div class="ans"><p>«انفلات» قطعة كوريغرافية معاصرة متعددة الاختصاصات، تمتد على أربعين دقيقة، وتبحث في علاقة الجسد بالمجتمع، وبالسلطة والمعتقدات والأحكام التي يمكن أن تُفرض عليه.</p><p>من خلال هذا العمل، أحاول طرح أسئلة حول حرية الجسد وحق الإنسان في التعبير عن ذاته، وحول الطريقة التي يمكن أن يتحوّل بها اختلاف شخص ما في التعبير الجسدي إلى مصدر للخوف أو الرفض أو الوصم الاجتماعي.</p><p>العمل يجمع بين الكتابة الكوريغرافية، والموسيقى الحيّة، والكتابة السينمائية، والـ <bdi dir="ltr">Video Mapping</bdi> التفاعلي، في تجربة يكون فيها الجسد هو العنصر الأساسي الذي يقود التحوّلات الفنية والدرامية.</p></div>
+                    </details>
+                    <details class="qa" dir="rtl" lang="ar" id="q2">
+                        <summary><span class="num">2</span><span class="q">ما الذي دفعك إلى التفكير في هذا المشروع؟ ومن أين جاءت الفكرة؟</span><span class="ind" aria-hidden="true"></span></summary>
+                        <div class="ans"><p>انطلقت فكرة «انفلات» من حكايات حقيقية لشبّان من شمال إفريقيا كانت لديهم علاقة شغوفة بالرقص، لكنّ هذه العلاقة لم تُفهم دائماً باعتبارها تعبيراً فنياً أو حاجة إنسانية للتعبير عن الذات. في بعض الحالات، تمّ تفسير حركاتهم وشغفهم بالرقص على أنها علامات مسّ أو تلبّس بالجنّ.</p><p>هذه الحكايات أثارت اهتمامي، ليس فقط من زاوية الرقص، بل من زاوية العلاقة بين الجسد والمجتمع والمعتقدات والسلطة. تساءلت كيف يمكن لحركة جسدية، هي في الأصل وسيلة للتعبير والحرية، أن تتحوّل في نظر الآخرين إلى شيء مخيف يستوجب التدخل والسيطرة؟</p><p>ومن هنا بدأت رحلة البحث التي تطوّرت تدريجياً إلى مشروع كوريغرافي يتجاوز الحكاية الأولى، ليطرح أسئلة أوسع حول الجسد والهوية والحرية.</p></div>
+                    </details>
+                    <details class="qa" dir="rtl" lang="ar" id="q3">
+                        <summary><span class="num">3</span><span class="q">هل «انفلات» يروي حكاية شخص بعينه؟</span><span class="ind" aria-hidden="true"></span></summary>
+                        <div class="ans"><p>لا، العمل لا يعيد تمثيل حكاية شخص محدّد، ولا يقدّم سيرة ذاتية لشخصية بعينها. هو ينطلق من مجموعة حكايات واقعية، ثم ينتقل منها إلى مساحة إنسانية أوسع.</p><p>الشخصية الموجودة على الركح هي شخصية درامية تحمل هذا الصراع، لكنها في الوقت نفسه تفتح المجال أمام المتفرّج لطرح أسئلته الخاصة حول الجسد والاختلاف والأحكام الاجتماعية.</p><p>ما يهمّني ليس إعادة سرد الحكايات كما وقعت، بل تحويل ما تحمله من توتّر وتجارب إنسانية إلى لغة جسدية وكوريغرافية.</p></div>
+                    </details>
+                    <details class="qa" dir="rtl" lang="ar" id="q4">
+                        <summary><span class="num">4</span><span class="q">عنوان العمل هو «انفلات». ماذا يعني هذا العنوان بالنسبة إليك؟</span><span class="ind" aria-hidden="true"></span></summary>
+                        <div class="ans"><p>الانفلات بالنسبة إليّ ليس مجرّد تمرّد أو هروب من سلطة خارجية، بل هو لحظة يستعيد فيها الإنسان علاقته بجسده وبذاته.</p><p>في البداية، يبدو الجسد وكأنه موضوع للحكم والمراقبة ومحاولة الإخضاع. لكن مع تطوّر العمل، يبدأ هذا الجسد في اكتشاف إمكانياته من جديد، ويتحوّل من موضوع يُراد التحكّم فيه إلى ذات قادرة على التعبير والاختيار.</p><p>لذلك، الانفلات هو عودة إلى الجسد، وإلى ما يحمله من ذاكرة وهوية وإمكانيات للتعبير.</p></div>
+                    </details>
+                    <details class="qa" dir="rtl" lang="ar" id="q5">
+                        <summary><span class="num">5</span><span class="q">هناك عبارة أساسية ترافق العمل: «أرادوا استحضار طقس لطرد شيء من الجسد، لكن في ذلك اليوم كان الجسد هو من علّم الإنسان من يكون». كيف تفسّر هذه الفكرة؟</span><span class="ind" aria-hidden="true"></span></summary>
+                        <div class="ans"><p>هذه العبارة تختصر بالنسبة إليّ التحوّل الدراماتورجي والفكري للعمل.</p><p>في الحكاية التي ينطلق منها المشروع، يتمّ أخذ شاب من طرف عائلته إلى زاوية صوفية، في محاولة لتخليصه ممّا يُعتقد أنه يسكن جسده. لكنّ ما يهمّ في هذه الوضعية هو المفارقة التي تخلقها: الجسد الذي جاء الآخرون من أجل السيطرة عليه أو إخضاعه، يصبح تدريجياً مصدراً لاكتشاف الذات.</p><p>بدلاً من أن تكون الحكاية حول طرد شيء من الجسد، تصبح حول ما يستطيع الجسد كشفه للإنسان عن نفسه. وهنا يتحوّل مسار العمل من محاولة الإخضاع إلى لحظة وعي واكتشاف وتحرّر.</p></div>
+                    </details>
+                </div>
+
+                <div class="axis" data-axis="2">
+                    <div class="axis-head">
+                        <span class="axis-en">Axis 2 · The Hadhra and choreographic research</span>
+                        <h3 dir="rtl" lang="ar">المحور الثاني: الحضرة والبحث الكوريغرافي</h3>
+                    </div>
+                    <details class="qa" dir="rtl" lang="ar" id="q6">
+                        <summary><span class="num">6</span><span class="q">اخترتَ الانطلاق من الحضرة الصوفية. لماذا هذا الاختيار؟</span><span class="ind" aria-hidden="true"></span></summary>
+                        <div class="ans"><p>اخترت الحضرة لأنها تحمل في داخلها مجموعة من العناصر التي تثير اهتمامي ككوريغراف: الإيقاع، والتكرار، والدوران، والعلاقة الجماعية بالحركة والصوت، والتحوّلات التي يمكن أن يمرّ بها الجسد داخل هذه الحالة.</p><p>لكنّ اختياري لم يكن بهدف تقديم الحضرة كفرجة أو إعادة إنتاج طقس صوفي على الركح. ما أردت الاشتغال عليه هو كيف يمكن لهذه العناصر أن تصبح مادة للبحث الكوريغرافي، وكيف يمكن للجسد أن يتفاعل معها ويتحوّل من خلالها.</p><p>بمعنى آخر، أنا لا أجسّد الحضرة كما هي، بل أبحث في الإمكانيات الحركية والإيقاعية التي تتيحها، وأعيد صياغتها ضمن لغة فنية معاصرة.</p></div>
+                    </details>
+                    <details class="qa" dir="rtl" lang="ar" id="q7">
+                        <summary><span class="num">7</span><span class="q">هل يمكن اعتبار «انفلات» عملاً مستوحى من التراث الصوفي؟</span><span class="ind" aria-hidden="true"></span></summary>
+                        <div class="ans"><p>يمكن القول إنّ العمل يدخل في حوار مع بعض الممارسات والعناصر الحركية والإيقاعية المرتبطة بالحضرة، لكنه ليس عملاً تراثياً ولا إعادة تقديم لطقس صوفي.</p><p>أنا أتعامل مع هذه العناصر باعتبارها مادة للبحث والتحوّل، وليس باعتبارها أشكالاً جاهزة يجب نقلها كما هي. ما يهمّني هو الانتقال من المادة الأصلية إلى كتابة جسدية جديدة، تحمل أثرها ولكنها لا تكتفي بتقليدها.</p></div>
+                    </details>
+                    <details class="qa" dir="rtl" lang="ar" id="q8">
+                        <summary><span class="num">8</span><span class="q">كيف اشتغلت على تحويل حركات الحضرة إلى لغة كوريغرافية معاصرة؟</span><span class="ind" aria-hidden="true"></span></summary>
+                        <div class="ans"><p>بدأت من ملاحظة مجموعة من المبادئ الحركية الموجودة في الحضرة، مثل الدوران، والتكرار، والتفاعل مع الإيقاع، واستعمال العمود الفقري، والعلاقة بين اليدين والفضاء، وكذلك العلاقة بين الأرض والسماء من خلال الانحناء والصعود واستعادة الوضعية العمودية.</p><p>ثم اشتغلت على تفكيك هذه العناصر وإعادة تركيبها، من خلال تغيير إيقاعاتها وأشكالها وجودة أدائها وطريقة ارتباطها بالفضاء. كما استعنت ببعض مبادئ تحليل الحركة عند رودولف البان، خاصة في فهم ديناميكيات الحركة والعلاقة بين الجسد والفضاء والجهد الحركي.</p><p>لم يكن هدفي خلق حركات جديدة من فراغ، بل اكتشاف إمكانيات أخرى داخل مفردات حركية موجودة، وتحويلها إلى كتابة كوريغرافية تعبّر عن التحوّل الذي تمرّ به الشخصية.</p></div>
+                    </details>
+                    <details class="qa" dir="rtl" lang="ar" id="q9">
+                        <summary><span class="num">9</span><span class="q">ما الذي تمثّله «الشطحة» في هذا العمل؟</span><span class="ind" aria-hidden="true"></span></summary>
+                        <div class="ans"><p>الشطحة بالنسبة إليّ تحمل معنى يتجاوز الحركة أو الدوران في حدّ ذاته. هي لحظة يصل فيها الجسد إلى حالة من التعبير تتجاوز ما يمكن للكلمات أن تقوله. في سياق «انفلات»، لا أتعامل معها باعتبارها هروباً من الواقع، بل باعتبارها عودة إلى الذات وإلى الجسد.</p><p>هناك جملة في النص الختامي للعمل تقول: «الإيقاع، والشطحة، ما كانتش هروب... كانت رجوع».</p><p>هذه الجملة تختصر المسار الذي تقطعه الشخصية: من جسد يُنظر إليه باعتباره مشكلة يجب معالجتها، إلى جسد يكتشف أنّ حركته يمكن أن تكون طريقاً نحو ذاته.</p></div>
+                    </details>
+                </div>
+
+                <div class="axis" data-axis="3">
+                    <div class="axis-head">
+                        <span class="axis-en">Axis 3 · Artistic language and technical elements</span>
+                        <h3 dir="rtl" lang="ar">المحور الثالث: اللغة الفنية والعناصر التقنية</h3>
+                    </div>
+                    <details class="qa" dir="rtl" lang="ar" id="q10">
+                        <summary><span class="num">10</span><span class="q">العمل يجمع بين الرقص والموسيقى الحيّة والفيديو التفاعلي. كيف تتكامل هذه العناصر؟</span><span class="ind" aria-hidden="true"></span></summary>
+                        <div class="ans"><p>منذ البداية، لم أرد أن تكون العناصر الفنية مجرّد إضافات جمالية إلى العمل، بل أردت أن تكون جميعها جزءاً من الكتابة الدراماتورجية.</p><p>تبدأ القطعة بمشهد سينمائي قصير يقدّم سياق الحكاية، ثم ينتقل المتفرّج تدريجياً من الصورة السينمائية إلى الفضاء الركحي. الموسيقى الحيّة، وخاصة إيقاعات البندير، ترافق المرحلة المرتبطة بالحضرة، ثم تتطوّر التجربة الموسيقية لتدخل فيها موسيقى أصلية تمّ تأليفها خصيصاً للعمل.</p><p>أمّا الـ <bdi dir="ltr">Video Mapping</bdi> التفاعلي، فهو لا يقتصر على إسقاط صور على الجدران، بل يتفاعل مع حركة المؤدّي ويشارك في تحوّلات الفضاء.</p><p>بالنسبة إليّ، هذه العناصر ليست منفصلة عن الرقص، بل تتقاطع معه لتشكّل لغة فنية واحدة.</p></div>
+                    </details>
+                    <details class="qa" dir="rtl" lang="ar" id="q11">
+                        <summary><span class="num">11</span><span class="q">ما أهمية البندير في «انفلات»؟</span><span class="ind" aria-hidden="true"></span></summary>
+                        <div class="ans"><p>البندير عنصر أساسي في البناء الدراماتورجي للعمل، وليس مجرّد آلة موسيقية ترافق الحركة. في سياق الحكاية، يرتبط صوت البندير بمحاولة إخراج ما يُعتقد أنه يسكن الجسد، لذلك يمكن أن يحمل صوته معنى الحكم والضغط ومحاولة الإخضاع.</p><p>لكن في الوقت نفسه، يحمل الإيقاع إمكانية أخرى، هي التحرّر والدخول في حالة من الانغماس الحركي. هذا التناقض هو ما يهمّني: الصوت نفسه يمكن أن يحمل معنى السيطرة، ويمكن أن يصبح طاقة تساعد الجسد على اكتشاف حريته.</p><p>وقد اشتغل الموسيقيون الثلاثة، ياسين الرياحي وقصي بشيو ومالك الغزالي، على تطوير الإيقاعات الحيّة الخاصة بمرحلة الحضرة، بما يتناسب مع التحوّلات الكوريغرافية للعمل.</p></div>
+                    </details>
+                    <details class="qa" dir="rtl" lang="ar" id="q12">
+                        <summary><span class="num">12</span><span class="q">وماذا عن الموسيقى التي نسمعها في بقية العمل؟</span><span class="ind" aria-hidden="true"></span></summary>
+                        <div class="ans"><p>ترافق بقية المسار موسيقى أصلية تمّ تأليفها خصيصاً لـ«انفلات» من طرف إلياس بالڨي، الذي تولّى أيضاً عملية المزج الموسيقي.</p><p>كانت الفكرة أن ننتقل من الإيقاع الحيّ المرتبط بالحضرة إلى عالم صوتي آخر، يواصل مرافقة التحوّلات الداخلية للشخصية. الموسيقى هنا لا تشرح الحركة ولا تفرض عليها إيقاعاً، بل تخلق مناخاً صوتياً يفتح أمام الجسد إمكانيات أخرى للتعبير.</p></div>
+                    </details>
+                    <details class="qa" dir="rtl" lang="ar" id="q13">
+                        <summary><span class="num">13</span><span class="q">كيف اشتغلت على الـ <bdi dir="ltr">Video Mapping</bdi> التفاعلي؟ وما علاقته بحركة المؤدّي؟</span><span class="ind" aria-hidden="true"></span></summary>
+                        <div class="ans"><p>اشتغلنا على نظام تفاعلي يعتمد على كاميرات تعمل بالأشعة تحت الحمراء، بحيث تصبح حركة المؤدّي قادرة على التأثير مباشرة في الصورة المسقطة على الفضاء.</p><p>ما يهمّني في هذه التقنية هو أن لا تكون الصورة مجرّد خلفية ثابتة، بل أن يصبح الجسد قادراً على التأثير في الفضاء وتغييره. في بعض اللحظات، يتفاعل المؤدّي مع صور تشبه الرمال المتحرّكة، وفي مراحل أخرى يصبح في علاقة مباشرة مع الجدران التي تتغيّر أمامه.</p><p>وفي النهاية، يتحوّل الفضاء إلى صورة مستوحاة من الزربية التونسية التقليدية، بما تحمله من دلالات مرتبطة بالهوية والجذور والذاكرة، وأيضاً بفكرة سجادة الصلاة باعتبارها مساحة للاتصال الروحي.</p><p>بهذا المعنى، لا يعود الجسد مجرّد عنصر يتحرّك داخل الفضاء، بل يصبح قادراً على إعادة تشكيله.</p></div>
+                    </details>
+                    <details class="qa" dir="rtl" lang="ar" id="q14">
+                        <summary><span class="num">14</span><span class="q">الفضاء الركحي نفسه يبدو وكأنه يتغيّر خلال العمل. ما دلالة ذلك؟</span><span class="ind" aria-hidden="true"></span></summary>
+                        <div class="ans"><p>الفضاء في «انفلات» ليس مكاناً محايداً، بل هو جزء من الصراع الدرامي. في البداية، يستحضر الفضاء شكل الزاوية من خلال الأقواس والأعمدة والعناصر المعمارية، وهو ما يضع الشخصية داخل سياق محدّد.</p><p>لكن مع تطوّر العمل، تبدأ هذه البنية في التحوّل والتفكّك وإعادة التشكّل، وصولاً إلى الصورة النهائية. هذا التحوّل يرتبط بتحوّل الشخصية نفسها: فكما يحاول الجسد أن يتحرّر من الصورة التي فُرضت عليه، يبدأ الفضاء أيضاً في التحرّر من شكله الأول.</p><p>أردت أن يشعر المتفرّج بأنّ الجسد لا يتغيّر فقط داخل المكان، بل إنه قادر أيضاً على تغيير المكان.</p></div>
+                    </details>
+                </div>
+
+                <div class="axis" data-axis="4">
+                    <div class="axis-head">
+                        <span class="axis-en">Axis 4 · The creative process and its challenges</span>
+                        <h3 dir="rtl" lang="ar">المحور الرابع: تجربة الخلق والتحديات</h3>
+                    </div>
+                    <details class="qa" dir="rtl" lang="ar" id="q15">
+                        <summary><span class="num">15</span><span class="q">ما أصعب التحديات التي واجهتك خلال إنجاز هذا المشروع؟</span><span class="ind" aria-hidden="true"></span></summary>
+                        <div class="ans"><p>أعتقد أنّ أبرز التحديات كانت مرتبطة بضرورة إيجاد توازن بين عناصر فنية مختلفة دون أن تفقد القطعة وحدتها.</p><p>أولاً، موسيقياً، كان هناك تحدٍّ في بناء موسيقى أصلية تستعمل لغة موسيقية معاصرة، مع الحفاظ على العلاقة الإيقاعية التي تربطها بأجواء الحضرة، خاصة من خلال طريقة اشتغال الإيقاع وتقسيماته.</p><p>ثانياً، كان هناك تحدٍّ في تحويل المفردات الحركية المرتبطة بالحضرة إلى كتابة كوريغرافية جديدة، دون الوقوع في إعادة إنتاج أشكالها كما هي.</p><p>وثالثاً، كان التفاعل بين الجسد والـ <bdi dir="ltr">Mapping</bdi> يتطلّب دقة كبيرة، لأنّ الحركة هنا لا تؤثر فقط في التعبير الجسدي، بل في الصورة والفضاء أيضاً.</p><p>وأخيراً، كان تحوّل الجدران والعناصر السينوغرافية خلال العرض يتطلّب أن تكون العلاقة بين المؤدّي والفضاء جزءاً فعلياً من الأداء.</p><p>هذه التحديات كانت في جوهرها جزءاً من البحث الفني نفسه.</p></div>
+                    </details>
+                    <details class="qa" dir="rtl" lang="ar" id="q16">
+                        <summary><span class="num">16</span><span class="q">كيف كانت عملية البحث والبروفات؟</span><span class="ind" aria-hidden="true"></span></summary>
+                        <div class="ans"><p>البحث حول الموضوع بدأ قبل تقديم ملف المشروع للحصول على دعم الإنتاج بحوالي سنة، لأنّ الفكرة احتاجت إلى وقت من القراءة والتأمّل وتطوير التصوّر الفني.</p><p>بعد الحصول على الدعم، انطلق العمل على الموسيقى في منتصف شهر أكتوبر 2026، ثم بدأت البروفات الكوريغرافية. كانت البروفات في البداية بمعدّل ثلاثة أيام أسبوعياً، ثم انتقلنا إلى العمل اليومي خلال الأيام العشرة الأخيرة التي سبقت العرض.</p><p>بالنسبة إليّ، لم تكن البروفات مجرّد مرحلة لتثبيت الحركات، بل كانت امتداداً للبحث، حيث كانت اللغة الكوريغرافية تتطوّر بالتوازي مع تطوّر الموسيقى والفضاء والتقنيات التفاعلية.</p></div>
+                    </details>
+                </div>
+
+                <div class="axis" data-axis="5">
+                    <div class="axis-head">
+                        <span class="axis-en">Axis 5 · The human message and the personal dimension</span>
+                        <h3 dir="rtl" lang="ar">المحور الخامس: الرسالة الإنسانية والشخصية</h3>
+                    </div>
+                    <details class="qa" dir="rtl" lang="ar" id="q17">
+                        <summary><span class="num">17</span><span class="q">هل يمكن اعتبار «انفلات» عملاً يدافع عن حرية الجسد؟</span><span class="ind" aria-hidden="true"></span></summary>
+                        <div class="ans"><p>نعم، ولكنني لا أريد اختزال العمل في شعار مباشر حول الحرية. ما يهمّني هو أن أطرح السؤال حول من يملك الحق في تحديد الطريقة التي يجب أن يكون عليها الجسد، وكيف يمكن أن تتحوّل العادات والمعتقدات والتصوّرات الاجتماعية إلى أدوات للحكم على الإنسان.</p><p>الجسد ليس مجرّد شكل خارجي، بل يحمل ذاكرة الإنسان وتجربته ومشاعره وما عاشه وما تعلّمه وما لم يستطع التعبير عنه. ومن خلال الرقص، يمكن لهذه الذاكرة أن تجد لغة أخرى للتعبير.</p><p>لذلك، فإنّ الدفاع عن حرية الجسد في هذا العمل يرتبط أيضاً بالدفاع عن حق الإنسان في أن يكون ذاته، وأن يجد طريقته الخاصة في التعبير عن وجوده.</p></div>
+                    </details>
+                    <details class="qa" dir="rtl" lang="ar" id="q18">
+                        <summary><span class="num">18</span><span class="q">هل تخاطب هذه القطعة الرجال فقط، باعتبار أنّ الحكايات التي ألهمتك تتعلّق بشبّان؟</span><span class="ind" aria-hidden="true"></span></summary>
+                        <div class="ans"><p>لا، إطلاقاً. صحيح أنّ نقطة الانطلاق كانت حكايات تتعلّق بشبّان تعرّضوا لأحكام اجتماعية بسبب علاقتهم بالرقص، لكنّ الأسئلة التي يطرحها العمل تتجاوز جنس الشخصية أو عمرها.</p><p>كلّ إنسان يمكن أن يعيش تجربة يكون فيها جسده أو اختياره أو طريقة تعبيره موضوعاً لحكم الآخرين. لذلك، أعتبر أنّ «انفلات» يخاطب الإنسان بشكل عام، ويطرح أسئلة تتعلّق بحق كلّ شخص في التعبير عن ذاته دون خوف من الوصم أو الإقصاء.</p></div>
+                    </details>
+                    <details class="qa" dir="rtl" lang="ar" id="q19">
+                        <summary><span class="num">19</span><span class="q">أنت راقص وكوريغراف ومربٍّ وباحث. كيف تنعكس هذه التجارب على أعمالك؟</span><span class="ind" aria-hidden="true"></span></summary>
+                        <div class="ans"><p>بالنسبة إليّ، هذه المسارات ليست منفصلة، بل يكمل بعضها بعضاً. تجربتي في الرقص منحتني علاقة مباشرة بالجسد وإمكانياته التعبيرية، بينما ساعدني التكوين في مجال تعليم الرقص على تطوير طريقة فهم الحركة وتحليلها ونقل المعرفة المرتبطة بها.</p><p>أمّا البحث، فهو يمنحني إمكانية التعمّق في الأسئلة التي تطرحها الممارسة الفنية، وعدم الاكتفاء بإنتاج حركة جميلة أو شكل بصري.</p><p>أنا مهتم بالجسد باعتباره أرشيفاً حيّاً؛ فكلّ ما يعيشه الإنسان وما يمرّ به وما يتعلّمه أو يصمت عنه يترك فيه أثراً. ويمكن للحركة أن تكشف بعض هذه الآثار، وأن تمنحها إمكانيات جديدة للتعبير والتوسّع والنقل. وهذا التصوّر حاضر في مختلف أبحاثي وأعمالي الكوريغرافية.</p></div>
+                    </details>
+                    <details class="qa" dir="rtl" lang="ar" id="q20">
+                        <summary><span class="num">20</span><span class="q">هل يرتبط هذا المشروع بمنهجيتك الخاصة <bdi dir="ltr">Méthode Ayari d’Architecture Perceptive™</bdi>؟</span><span class="ind" aria-hidden="true"></span></summary>
+                        <div class="ans"><p>نعم، هناك تقاطع بين هذا المشروع والاهتمامات البحثية التي أشتغل عليها من خلال منهجية <bdi dir="ltr">Méthode Ayari d’Architecture Perceptive™</bdi>. هذه المنهجية ترتبط باهتمامي بفهم الجسد من خلال إدراكه وعلاقته بالفضاء والحركة والتجربة الحسية.</p><p>لكنني لا أتعامل مع «انفلات» باعتباره تطبيقاً للمنهجية، ولا عملاً تعليمياً مباشراً أو توضيحاً لها، بل باعتباره عملاً فنياً مستقلاً، تتقاطع فيه بعض الأسئلة البحثية مع الاختيارات الكوريغرافية والدراماتورجية.</p><p>بالنسبة إليّ، البحث والممارسة الفنية يمكن أن يغذّي أحدهما الآخر، لكن لكلّ منهما لغته وأهدافه.</p></div>
+                    </details>
+                    <details class="qa" dir="rtl" lang="ar" id="q21">
+                        <summary><span class="num">21</span><span class="q">ما الذي تريد أن يشعر به المتفرّج أو يفكّر فيه بعد مشاهدة «انفلات»؟</span><span class="ind" aria-hidden="true"></span></summary>
+                        <div class="ans"><p>لا أريد أن أفرض على المتفرّج قراءة واحدة للعمل، ولا أن أقدّم له إجابات جاهزة. أفضّل أن يخرج وهو يحمل بعض الأسئلة، وربما يعيد التفكير في أحكام كان يعتبرها بديهية.</p><p>قد يتساءل عن علاقته بجسده، أو عن الطريقة التي ينظر بها إلى أجساد الآخرين، أو عن الحدود التي يضعها المجتمع أمام حرية التعبير.</p><p>إذا استطاع العمل أن يفتح مساحة للتفكير والحوار، وأن يجعل المتفرّج ينظر إلى الجسد بطريقة مختلفة، فأعتقد أنه يكون قد حقّق جزءاً مهماً من غايته.</p></div>
+                    </details>
+                    <details class="qa" dir="rtl" lang="ar" id="q22">
+                        <summary><span class="num">22</span><span class="q">في النهاية، ما الذي يمثّله «انفلات» بالنسبة إليك شخصياً؟</span><span class="ind" aria-hidden="true"></span></summary>
+                        <div class="ans"><p>«انفلات» بالنسبة إليّ هو أكثر من مشروع كوريغرافي، هو رحلة بحث في الجسد وما يحمله من ذاكرة وأسئلة وصراعات. وهو أيضاً محاولة لفهم كيف يمكن للفن أن يتعامل مع موضوعات حسّاسة دون أن يحوّلها إلى أحكام أو خطابات مباشرة.</p><p>أعتقد أنّ أهم ما اكتشفته خلال هذا العمل هو أنّ الجسد لا يحتاج دائماً إلى أن يدافع عن نفسه بالكلمات؛ أحياناً، تكون حركته قادرة على أن تقول ما عجز الإنسان عن قوله.</p><p>وفي النهاية، ما أردت الوصول إليه هو أنّ الرقص ليس بالضرورة هروباً من الواقع، بل يمكن أن يكون وسيلة للعودة إلى الذات.</p></div>
+                    </details>
+                    <details class="qa" dir="rtl" lang="ar" id="q23">
+                        <summary><span class="num">23</span><span class="q">لماذا اخترتَ أن يكون العمل <bdi dir="ltr">Solo</bdi> رغم وجود ثلاثة موسيقيين على الركح؟</span><span class="ind" aria-hidden="true"></span></summary>
+                        <div class="ans"><p>لأنّ مركز التجربة هو رحلة جسد واحد يمرّ بتحوّلات داخلية وخارجية، لكنّ هذا لا يعني أنه جسد معزول؛ فهو في علاقة مستمرة مع الموسيقيين والصوت والفضاء والصورة.</p><p>لذلك، رغم أنّ العمل <bdi dir="ltr">Solo</bdi> من الناحية الكوريغرافية، فإنه تجربة جماعية من حيث البناء الفني والتنفيذ.</p></div>
+                    </details>
+                    <details class="qa" dir="rtl" lang="ar" id="q24">
+                        <summary><span class="num">24</span><span class="q">لماذا اخترتَ أن يكون العمل متعدد الاختصاصات؟</span><span class="ind" aria-hidden="true"></span></summary>
+                        <div class="ans"><p>لأنّ الموضوع نفسه لا يمكن بالنسبة إليّ أن يُختزل في الحركة وحدها؛ احتجت إلى الصورة والصوت والموسيقى والفضاء حتى أبني عالماً دراميّاً متكاملاً، لكنّ الرقص ظلّ هو المحور الذي تنتظم حوله بقية العناصر.</p></div>
+                    </details>
+                    <details class="qa" dir="rtl" lang="ar" id="q25">
+                        <summary><span class="num">25</span><span class="q">هل يحمل العمل موقفاً من المعتقدات أو الممارسات الدينية؟</span><span class="ind" aria-hidden="true"></span></summary>
+                        <div class="ans"><p>العمل لا يستهدف معتقداً دينياً، ولا يقدّم حكماً على الممارسات الروحية. ما يهمّني هو الوضعية الإنسانية التي ينطلق منها المشروع، وكيف يمكن أن تتحوّل بعض التأويلات الاجتماعية أو المعتقدات إلى أحكام على جسد الإنسان وطريقة تعبيره.</p><p>أنا أطرح أسئلة فنية وإنسانية، ولا أقدّم خطاباً ضدّ الدين أو ضدّ الممارسة الصوفية.</p></div>
+                    </details>
+                    <details class="qa" dir="rtl" lang="ar" id="q26">
+                        <summary><span class="num">26</span><span class="q">هل تتوقّع أن يثير العمل نقاشاً أو اختلافاً في وجهات النظر؟</span><span class="ind" aria-hidden="true"></span></summary>
+                        <div class="ans"><p>أتمنى ذلك. الفن ليس بالضرورة مساحة للاتفاق، بل يمكن أن يكون مساحة لطرح الأسئلة ومواجهة الأفكار والتصوّرات المختلفة.</p><p>إذا أثار العمل نقاشاً حول الجسد والحرية والاختلاف، فهذا أمر إيجابي بالنسبة إليّ، لأنني لا أبحث عن إجابة موحّدة، بل عن إمكانية فتح حوار.</p></div>
+                    </details>
+                    <details class="qa" dir="rtl" lang="ar" id="q27">
+                        <summary><span class="num">27</span><span class="q">ما مشاريعك القادمة بعد «انفلات»؟</span><span class="ind" aria-hidden="true"></span></summary>
+                        <div class="ans"><p>بالنسبة إليّ، لا تنتهي رحلة البحث بانتهاء العرض الأول. أريد أن أواصل تطوير هذا العمل وتقديمه لجمهور أوسع، وأن أواصل العمل على أبحاث ومشاريع كوريغرافية أخرى. كما أستثمر التجربة التي راكمتها خلال إنجازه في العلاقة بين الممارسة الفنية والبحث في الجسد والإدراك والحركة.</p><p>أعتقد أننا كثيراً ما نحاول أن نفهم الإنسان من خلال ما نراه فيه، لكننا ننسى أن نمنحه الفرصة ليعبّر عن نفسه. في «انفلات»، حاولت أن أترك للجسد هذه الفرصة، وأن أسمح له بأن يقول ما لا تستطيع الكلمات دائماً قوله. لأنّ الرقص، في النهاية، ليس هروباً... بل يمكن أن يكون عودة.</p></div>
+                    </details>
+                </div>
+            </div>
+        </section>
     </div>
 
     <footer>
@@ -156,10 +543,38 @@
 
     <script>
         document.getElementById('year').textContent = new Date().getFullYear();
-        document.querySelectorAll('.unb-nav button').forEach(b => {
-            b.addEventListener('click', () => {
-                const slider = document.querySelector('.unb-slider');
+
+        /* Language switches (synopsis and press communication) */
+        document.querySelectorAll('.langs').forEach(function (group) {
+            var btns = group.querySelectorAll('.chip');
+            btns.forEach(function (b) {
+                b.addEventListener('click', function () {
+                    btns.forEach(function (x) {
+                        x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+                        var el = document.getElementById(x.dataset.show);
+                        if (el) el.hidden = x !== b;
+                    });
+                });
+            });
+        });
+
+        /* Slides: previous / next */
+        document.querySelectorAll('.unb-nav button').forEach(function (b) {
+            b.addEventListener('click', function () {
+                var slider = document.querySelector('.unb-slider');
                 slider.scrollBy({left: slider.clientWidth * 0.8 * Number(b.dataset.dir), behavior: 'smooth'});
+            });
+        });
+
+        /* Q&A axis filter */
+        var fchips = document.querySelectorAll('#filters .chip');
+        var axes = document.querySelectorAll('.axis');
+        fchips.forEach(function (c) {
+            c.addEventListener('click', function () {
+                fchips.forEach(function (x) { x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); });
+                axes.forEach(function (a) {
+                    a.hidden = c.dataset.axis !== 'all' && a.dataset.axis !== c.dataset.axis;
+                });
             });
         });
     </script>
